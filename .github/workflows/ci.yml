@@ -1,0 +1,59 @@
+name: Web app
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+env:
+  NEXT_TELEMETRY_DISABLED: "1"
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run check
+      - run: npm audit --omit=dev --audit-level=high
+      - run: npm run release
+      - name: Install the release twice and exercise Chrome
+        shell: bash
+        run: |
+          set -euo pipefail
+          for mode in clean demo; do
+            target="$RUNNER_TEMP/folio-$mode"
+            unzip -q dist/Folio-*/*.zip -d "$target"
+            args=()
+            if [[ "$mode" == demo ]]; then args+=(--demo); fi
+            log="$RUNNER_TEMP/install-$mode.log"
+            install -m 600 /dev/null "$log"
+            (cd "$target" && node scripts/install.mjs "${args[@]}") > "$log"
+            export TEST_URL=http://127.0.0.1:3000
+            TEST_ADMIN_PASSWORD=$(awk '/admin password:/{print $NF}' "$log")
+            test -n "$TEST_ADMIN_PASSWORD"
+            echo "::add-mask::$TEST_ADMIN_PASSWORD"
+            export TEST_ADMIN_PASSWORD
+            if [[ "$mode" == demo ]]; then
+              TEST_PASSWORD=$(awk '/accounts password:/{print $NF}' "$log")
+              test -n "$TEST_PASSWORD"
+              echo "::add-mask::$TEST_PASSWORD"
+              export TEST_PASSWORD
+              node tests/permissions.mjs
+              npm run test:integration
+              npm run test:staff
+              npm run test:browser
+            else
+              npm run test:onboarding
+            fi
+            (cd "$target" && docker compose down)
+          done
+      - run: npm run benchmark

@@ -1,0 +1,69 @@
+x-runtime: &runtime
+  image: ${COMPOSE_PROJECT_NAME:-folio}-web:local
+  build: .
+  init: true
+  security_opt: ["no-new-privileges:true"]
+
+services:
+  database:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${DB_ADMIN:-folio}
+      POSTGRES_DB: folio
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?run the installer}
+      APP_PASSWORD: ${APP_PASSWORD:-}
+    volumes:
+      - books:/var/lib/postgresql/data
+      - ./scripts/init-db.sh:/docker-entrypoint-initdb.d/01-init.sh:ro
+    healthcheck:
+      test: ['CMD-SHELL','pg_isready -U "$$POSTGRES_USER" -d folio']
+      interval: 3s
+      timeout: 3s
+      retries: 25
+  migrate:
+    <<: *runtime
+    user: "0:0"
+    command: ["node","scripts/migrate.mjs"]
+    environment:
+      DATABASE_URL: ${DATABASE_URL:?run the installer}
+    depends_on:
+      database:
+        condition: service_healthy
+    volumes:
+      - ./.folio:/srv/folio/.folio:ro
+  worker:
+    <<: *runtime
+    restart: unless-stopped
+    mem_limit: 1400m
+    pids_limit: 180
+    command: ["node","--import","tsx","scripts/worker.ts"]
+    environment:
+      DATABASE_URL: ${DATABASE_URL}
+      MODEL_URL: ${MODEL_URL:-}
+      MODEL_NAME: ${MODEL_NAME:-}
+      MODEL_API_KEY: ${MODEL_API_KEY:-}
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+  app:
+    <<: *runtime
+    restart: unless-stopped
+    environment:
+      DATABASE_URL: ${DATABASE_URL}
+      SEED_SAMPLES: ${SEED_SAMPLES:-false}
+      SECURE_COOKIE: ${SECURE_COOKIE:-false}
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+      worker:
+        condition: service_started
+    ports:
+      - '127.0.0.1:${FOLIO_PORT:-3000}:3000'
+    healthcheck:
+      test: ['CMD','node','-e',"fetch('http://127.0.0.1:3000/api/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 5s
+      timeout: 4s
+      retries: 30
+volumes:
+  books:

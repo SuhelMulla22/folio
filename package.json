@@ -1,0 +1,69 @@
+{
+  "name": "folio",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "test": "tsx --test tests/*.test.ts",
+    "test:integration": "tsx --test tests/integration.ts",
+    "test:browser": "tsx tests/browser.ts",
+    "benchmark": "tsx scripts/benchmark.ts",
+    "samples": "tsx scripts/samples.ts && npm run benchmark",
+    "release": "node scripts/release.mjs",
+    "demo:files": "tsx scripts/demo.ts",
+    "test:model": "tsx scripts/live-model.ts",
+    "migrate": "node scripts/migrate.mjs",
+    "worker": "node --import tsx scripts/worker.ts",
+    "test:staff": "node --test tests/staff.mjs",
+    "check": "npm run typecheck && npm run lint && npm test && npm run build",
+    "test:onboarding": "tsx tests/onboarding.ts"
+  },
+  "dependencies": {
+    "@fontsource-variable/inter": "^5.3.2",
+    "@napi-rs/canvas": "1.2.1",
+    "dotenv": "17.3.1",
+    "drizzle-orm": "0.45.4",
+    "lucide-react": "^1.94.0",
+    "next": "16.5.3",
+    "pdfjs-dist": "6.5.438",
+    "pg": "8.20.0",
+    "react": "19.2.9",
+    "react-dom": "19.2.9",
+    "sharp": "^0.35.6",
+    "tesseract.js": "^7.0.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "4.1.17",
+    "@types/node": "22.19.15",
+    "@types/pg": "8.18.0",
+    "@types/react": "19.2.14",
+    "@types/react-dom": "19.2.3",
+    "drizzle-kit": "0.31.10",
+    "eslint": "9.39.4",
+    "eslint-config-next": "16.5.3",
+    "fast-xml-parser": "^5.12.1",
+    "fflate": "0.8.4",
+    "pdf-lib": "^1.17.1",
+    "playwright-core": "1.66.1",
+    "postcss": "8.5.23",
+    "prettier": "^3.10.3",
+    "tailwindcss": "4.1.17",
+    "tsx": "^4.23.16",
+    "typescript": "5.9.3"
+  },
+  "version": "1.1.0",
+  "engines": {
+    "node": ">=22.18.0"
+  },
+  "overrides": {
+    "@esbuild-kit/core-utils": {
+      "esbuild": "0.25.12"
+    }
+  },
+  "license": "Apache-2.0",
+  "description": "Self-hosted GST purchase invoice review for accounting teams"
+}

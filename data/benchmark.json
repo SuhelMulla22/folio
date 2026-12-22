@@ -1,0 +1,179 @@
+{
+  "mode": "offline",
+  "all": {
+    "attempted": 150,
+    "processed": 150,
+    "exact": 144,
+    "correct": 1944,
+    "fields": {
+      "supplier": 150,
+      "gstin": 144,
+      "buyer": 150,
+      "number": 150,
+      "date": 150,
+      "pos": 150,
+      "taxable": 150,
+      "cgst": 150,
+      "sgst": 150,
+      "igst": 150,
+      "round": 150,
+      "total": 150,
+      "lines": 150
+    }
+  },
+  "groups": {
+    "standard": {
+      "attempted": 95,
+      "processed": 95,
+      "exact": 95,
+      "correct": 1235,
+      "fields": {
+        "supplier": 95,
+        "gstin": 95,
+        "buyer": 95,
+        "number": 95,
+        "date": 95,
+        "pos": 95,
+        "taxable": 95,
+        "cgst": 95,
+        "sgst": 95,
+        "igst": 95,
+        "round": 95,
+        "total": 95,
+        "lines": 95
+      }
+    },
+    "bill": {
+      "attempted": 37,
+      "processed": 37,
+      "exact": 37,
+      "correct": 481,
+      "fields": {
+        "supplier": 37,
+        "gstin": 37,
+        "buyer": 37,
+        "number": 37,
+        "date": 37,
+        "pos": 37,
+        "taxable": 37,
+        "cgst": 37,
+        "sgst": 37,
+        "igst": 37,
+        "round": 37,
+        "total": 37,
+        "lines": 37
+      }
+    },
+    "photo": {
+      "attempted": 15,
+      "processed": 15,
+      "exact": 9,
+      "correct": 189,
+      "fields": {
+        "supplier": 15,
+        "gstin": 9,
+        "buyer": 15,
+        "number": 15,
+        "date": 15,
+        "pos": 15,
+        "taxable": 15,
+        "cgst": 15,
+        "sgst": 15,
+        "igst": 15,
+        "round": 15,
+        "total": 15,
+        "lines": 15
+      }
+    },
+    "scan": {
+      "attempted": 3,
+      "processed": 3,
+      "exact": 3,
+      "correct": 39,
+      "fields": {
+        "supplier": 3,
+        "gstin": 3,
+        "buyer": 3,
+        "number": 3,
+        "date": 3,
+        "pos": 3,
+        "taxable": 3,
+        "cgst": 3,
+        "sgst": 3,
+        "igst": 3,
+        "round": 3,
+        "total": 3,
+        "lines": 3
+      }
+    },
+    "digital": {
+      "attempted": 132,
+      "processed": 132,
+      "exact": 132,
+      "correct": 1716,
+      "fields": {
+        "supplier": 132,
+        "gstin": 132,
+        "buyer": 132,
+        "number": 132,
+        "date": 132,
+        "pos": 132,
+        "taxable": 132,
+        "cgst": 132,
+        "sgst": 132,
+        "igst": 132,
+        "round": 132,
+        "total": 132,
+        "lines": 132
+      }
+    }
+  },
+  "planted": 31,
+  "caught": 31,
+  "extras": [
+    "008-VS-2077.jpg",
+    "058-PS-2027.jpg",
+    "068-VS-2017.jpg",
+    "118-PS-1967.jpg",
+    "128-VS-1957.jpg",
+    "148-MT-1937.jpg"
+  ],
+  "mismatches": [
+    {
+      "file": "008-VS-2077.jpg",
+      "keys": [
+        "gstin"
+      ]
+    },
+    {
+      "file": "058-PS-2027.jpg",
+      "keys": [
+        "gstin"
+      ]
+    },
+    {
+      "file": "068-VS-2017.jpg",
+      "keys": [
+        "gstin"
+      ]
+    },
+    {
+      "file": "118-PS-1967.jpg",
+      "keys": [
+        "gstin"
+      ]
+    },
+    {
+      "file": "128-VS-1957.jpg",
+      "keys": [
+        "gstin"
+      ]
+    },
+    {
+      "file": "148-MT-1937.jpg",
+      "keys": [
+        "gstin"
+      ]
+    }
+  ]
+}

@@ -1,4 +1,4 @@
-FROM node:22-bookworm-slim AS dependencies
+FROM node:26-bookworm-slim AS dependencies
 WORKDIR /srv/folio
 ENV NEXT_TELEMETRY_DISABLED=1
 COPY package.json package-lock.json ./

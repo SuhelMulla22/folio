@@ -52,7 +52,7 @@
     "fflate": "0.8.4",
     "pdf-lib": "^1.17.1",
     "playwright-core": "1.66.1",
-    "postcss": "8.5.23",
+    "postcss": "8.5.35",
     "prettier": "^3.10.3",
     "tailwindcss": "4.1.17",
     "tsx": "^4.23.16",

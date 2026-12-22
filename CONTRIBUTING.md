@@ -1,5 +1,13 @@
 # Contributing to Folio
 
+## Browser edition
+
+Run `npm run build:browser` to bundle the shared React UI, local workspace, PDF.js worker, OCR and sample files into dist/browser. Serve this directory from a dedicated HTTPS origin. Run `npm run test:standalone` against a temporary loopback server or `npm run test:standalone -- --live` against the public deployment using synthetic fixtures.
+
+For a release, update package.json, package-lock.json and CHANGELOG.md together. Push a matching v-prefixed version tag on a reviewed commit. The release job consumes verified archives after the test suite passes.
+
+## Local development
+
 Use synthetic documents and an isolated database. Keep real financial data, access tokens and installation directories out of commits and screenshots.
 
 - Start with Node 22.18+ and `npm ci`. Run `npm run check` before proposing a change.

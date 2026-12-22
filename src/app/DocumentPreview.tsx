@@ -1,3 +1,4 @@
+import { workspaceRequest } from "./transport";
 import Image from "next/image";
 import { useState, useEffect } from "react";
 import { ChevronLeft, ChevronRight, LoaderCircle } from "lucide-react";
@@ -9,7 +10,7 @@ export default function DocumentPreview({ url }: { url: string }) {
   useEffect(() => {
     let alive = true,
       image = "";
-    fetch(url + "&preview=" + page)
+    workspaceRequest(url + "&preview=" + page)
       .then(async (r) => {
         if (!r.ok || !r.headers.get("content-type")?.startsWith("image/"))
           throw Error();

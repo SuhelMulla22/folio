@@ -1,10 +1,24 @@
 # Folio
 
-A self-hosted purchase invoice inbox for Indian accounting teams. Drop in a batch of PDFs or scans, review doubtful entries beside the originals, and export approved purchases by client and financial year.
+[![Web app tests](https://github.com/SuhelMulla22/folio/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/SuhelMulla22/folio/actions/workflows/ci.yml)
+
+**[Open Folio in your browser](https://folio-gst.hummingox16.chatgpt.site)** · [Downloads](https://github.com/SuhelMulla22/folio/releases) · [Deployment guide](docs/operations.md)
+
+A purchase invoice inbox for Indian accounting teams. Drop in PDFs or scans, compare doubtful entries with the originals, and export approved purchases by client and financial year.
 
 ![Folio invoice inbox with synthetic purchases, review counts and filters](docs/inbox.png)
 
-**One firm per installation.** Each staff account has access to specific clients. The default installation starts empty. PDF reading, English OCR, validation and exports run locally. A language model is optional.
+## Choose an edition
+
+| | Browser | Self-hosted |
+| --- | --- | --- |
+| Start | [Open a tab](https://folio-gst.hummingox16.chatgpt.site) | Run the installer below |
+| Data | In memory until reload or close | PostgreSQL, one firm per deployment |
+| Processing | Local PDF reading and English OCR | Background jobs, OCR and optional language model |
+| People | One person, no login | Shared inbox, staff accounts and client assignments |
+| Review and export | GST checks, CSV, register and XML | The same checks and formats with persistent audit history |
+
+**Try a review in one minute.** Choose **SE-2083** in the browser edition. Compare the supplier GSTIN with the original and inspect the checksum warning. Close it, open **ORB-2082**, verify the fields and approve. Select the approved row and export it. The examples are synthetic. Use **Clients** to add a workspace for another GSTIN. Each browser tab has a 50 MiB total file limit. Export your results before reloading.
 
 ## Start locally
 
@@ -39,6 +53,8 @@ The [offline benchmark](ACCURACY.md) measures generated layouts. It includes pho
 ```sh
 npm ci
 npm run check
+npm run build:browser
+npm run test:standalone
 npm run benchmark
 npm run release
 ```

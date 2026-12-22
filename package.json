@@ -19,7 +19,9 @@
     "worker": "node --import tsx scripts/worker.ts",
     "test:staff": "node --test tests/staff.mjs",
     "check": "npm run typecheck && npm run lint && npm test && npm run build",
-    "test:onboarding": "tsx tests/onboarding.ts"
+    "test:onboarding": "tsx tests/onboarding.ts",
+    "build:browser": "node browser/build.mjs",
+    "test:standalone": "tsx tests/standalone.ts"
   },
   "dependencies": {
     "@fontsource-variable/inter": "^5.3.2",
@@ -43,6 +45,7 @@
     "@types/react": "19.2.14",
     "@types/react-dom": "19.2.3",
     "drizzle-kit": "0.31.10",
+    "esbuild": "0.25.12",
     "eslint": "9.39.4",
     "eslint-config-next": "16.5.3",
     "fast-xml-parser": "^5.12.1",
@@ -55,7 +58,7 @@
     "tsx": "^4.23.16",
     "typescript": "5.9.3"
   },
-  "version": "1.1.0",
+  "version": "1.2.0",
   "engines": {
     "node": ">=22.18.0"
   },

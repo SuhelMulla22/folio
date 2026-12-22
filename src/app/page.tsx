@@ -1,4 +1,5 @@
 "use client";
+import { workspaceRequest, originalUrl, browserOnly } from "./transport";
 import { StaffSettings } from "./StaffSettings";
 import DocumentPreview from "./DocumentPreview";
 import Image from "next/image";
@@ -272,7 +273,7 @@ export default function App() {
     let timer: ReturnType<typeof setTimeout>;
     const load = async () => {
       try {
-        const r = await fetch(request, {
+        const r = await workspaceRequest(request, {
           signal: controller.signal,
           cache: "no-store",
         });
@@ -408,7 +409,7 @@ export default function App() {
   }
   async function send(body: object) {
     const form = body instanceof FormData;
-    const res = await fetch(url(), {
+    const res = await workspaceRequest(url(), {
       method: "POST",
       headers: {
         "X-Folio": "1",
@@ -438,7 +439,9 @@ export default function App() {
       const problems = [];
       const accepted: number[] = [];
       for (const [i, f] of batch.entries()) {
-        wait(`Uploading ${i + 1} of ${batch.length} · ${f.name}`);
+        wait(
+          `${browserOnly ? "Reading" : "Uploading"} ${i + 1} of ${batch.length} · ${f.name}`,
+        );
         try {
           if (f.size > 10485760) throw Error("Over 10 MiB");
           const fd = new FormData();
@@ -456,7 +459,7 @@ export default function App() {
         setModal("Upload issues");
       } else
         tell(
-          `${accepted.length} uploaded. Processing will continue if you leave.`,
+          `${accepted.length} ${browserOnly ? "added. Keep this tab open." : "uploaded. Processing will continue if you leave."}`,
         );
     }, "Processing…");
   }
@@ -804,7 +807,7 @@ export default function App() {
           <small>Workspace</small>
           {[0, 1, 2, 3].map(navButton)}
           <small>Management</small>
-          {[5, 4, 7].map(navButton)}
+          {(browserOnly ? [5, 4] : [5, 4, 7]).map(navButton)}
         </nav>
         <div className="waves">
           <svg viewBox="0 0 240 155" preserveAspectRatio="none">
@@ -826,9 +829,24 @@ export default function App() {
             <span>{initials(data.name)}</span>
             <div>
               <strong>{data.name}</strong>
-              <p>{data.admin ? "Administrator" : "Staff"}</p>
+              <p>
+                {browserOnly
+                  ? "On this device"
+                  : data.admin
+                    ? "Administrator"
+                    : "Staff"}
+              </p>
             </div>
-            <button title="Sign out" onClick={() => auth()}>
+            <button
+              title={browserOnly ? "Reset browser session" : "Sign out"}
+              onClick={() => {
+                if (!browserOnly) auth();
+                else if (
+                  confirm("Clear this tab’s invoices and restore the examples?")
+                )
+                  location.reload();
+              }}
+            >
               <LogOut />
             </button>
           </div>
@@ -937,6 +955,24 @@ export default function App() {
               <button onClick={() => location.reload()}>Reset workspace</button>
             </div>
           )}
+          {browserOnly && (
+            <section className="browserNote">
+              <div>
+                <strong>Browser edition</strong>
+                <span>
+                  Files stay in this tab. Reloading clears your changes. Export
+                  before leaving.
+                </span>
+              </div>
+              <a
+                href="https://github.com/SuhelMulla22/folio"
+                target="_blank"
+                rel="noreferrer"
+              >
+                Self-host Folio
+              </a>
+            </section>
+          )}
           {data.demo && nav === 0 && (
             <div className="demoNote">
               Sample workspace · Use synthetic documents here.
@@ -973,8 +1009,10 @@ export default function App() {
                         Uploads · {data.jobs.length} unfinished
                       </h3>
                       <p>
-                        Processing continues in the background. Failed files
-                        stay here until you retry or remove them.
+                        {browserOnly
+                          ? "Keep the tab open during processing."
+                          : "Processing continues in the background."}{" "}
+                        Failed files stay here until you retry or remove them.
                       </p>
                       {data.jobs.map((j) => (
                         <div key={j.id} className="uploadStatus">
@@ -1069,7 +1107,7 @@ export default function App() {
                       onClick={() => file.current?.click()}
                     >
                       <UploadCloud />
-                      Upload invoices
+                      {browserOnly ? "Open invoices" : "Upload invoices"}
                     </button>
                     <input
                       hidden
@@ -1403,12 +1441,14 @@ export default function App() {
                   </p>
                   <h3>2. Upload documents</h3>
                   <p>
-                    Drop one invoice per file. Once uploaded, files continue
-                    processing even if you close this tab. Scans use English
-                    OCR. For offline extraction, label the fields as in the
-                    samples and order item columns as description, quantity,
-                    price, GST %, amount. Check extracted values against the
-                    source.
+                    Drop one invoice per file.{" "}
+                    {browserOnly
+                      ? "Keep this tab open until you finish and export your work."
+                      : "Once uploaded, files continue processing even if you close this tab."}{" "}
+                    Scans use English OCR. For offline extraction, label the
+                    fields as in the samples and order item columns as
+                    description, quantity, price, GST %, amount. Check extracted
+                    values against the source.
                   </p>
                   <h3>3. Check and approve</h3>
                   <p>
@@ -1550,7 +1590,8 @@ export default function App() {
               <section className="document">
                 <a
                   title="Download original"
-                  href={url() + "&doc=" + active.id}
+                  href={originalUrl(url() + "&doc=" + active.id)}
+                  download={browserOnly ? active.filename : undefined}
                   target="_blank"
                   rel="noreferrer"
                 >

@@ -1,5 +1,7 @@
 # Security and data handling
 
+The browser edition fetches code, sample data and OCR assets from the hosting origin. Local documents stay in the active tab. This edition has no staff login, durable audit history or server backup. Use synthetic examples on public hosts. For sensitive data use a reviewed installation on a trusted origin and a managed device.
+
 Deploy one instance per trusted firm. Keep the web listener on loopback unless you have configured and tested a private HTTPS gateway. Use a dedicated hostname, restrict access at the network boundary and require MFA at the gateway. Keep the database on a private network. The local deployment has no built-in MFA, malware scanning, encrypted database volume or public sign-up.
 
 Staff can read, change, approve and export invoices for their assigned clients. Administrators and infrastructure operators are trusted with every client. Client authorization is enforced in the application. Database operators can modify records and audit history. Assignments and password changes end current sessions. They cannot retract documents already viewed or downloaded.

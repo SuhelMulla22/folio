@@ -9,6 +9,13 @@ const docs =
 const required = [
   ...docs,
   "LICENSE",
+  "browser/build.mjs",
+  "browser/main.tsx",
+  "browser/image.tsx",
+  "browser/workspace.ts",
+  "browser/documents.ts",
+  "browser/index.html",
+  "browser/style.css",
   "docs/inbox.png",
   "docs/operations.md",
   ".gitattributes",
@@ -34,6 +41,8 @@ const required = [
   "public/tray.svg",
   ...[
     "app/layout.tsx",
+    "app/transport.ts",
+    "lib/parse.ts",
     "app/page.tsx",
     "app/StaffSettings.tsx",
     "lib/inbox.ts",
@@ -70,6 +79,7 @@ const required = [
   ].map((n) => "scripts/" + n),
   ...[
     "browser.ts",
+    "standalone.ts",
     "onboarding.ts",
     "staff.mjs",
     "integration.ts",

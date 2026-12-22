@@ -24,6 +24,8 @@ jobs:
       - run: npm ci
       - run: npm run check
       - run: npm audit --omit=dev --audit-level=high
+      - run: npm run build:browser
+      - run: npm run test:standalone
       - run: npm run release
       - name: Install the release twice and exercise Chrome
         shell: bash
@@ -57,3 +59,45 @@ jobs:
             (cd "$target" && docker compose down)
           done
       - run: npm run benchmark
+      - name: Prepare verified downloads
+        if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
+        run: |
+          set -euo pipefail
+          version=$(node -p 'require("./package.json").version')
+          test "$GITHUB_REF_NAME" = "v$version"
+          mkdir -p dist/downloads
+          cp "dist/Folio-$version/Folio-$version.zip" dist/downloads/
+          (cd dist/browser && zip -qr "../downloads/Folio-browser-$version.zip" .)
+          (cd dist/downloads && sha256sum *.zip > SHA256SUMS && sha256sum -c SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
+        with:
+          name: verified-downloads
+          path: dist/downloads/
+          if-no-files-found: error
+          retention-days: 7
+
+  release:
+    needs: verify
+    if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: verified-downloads
+      - run: sha256sum -c SHA256SUMS
+      - uses: softprops/action-gh-release@b8fc24e13ab96efed5a0dd7ec0e96411a26065e3 # v3.1.0
+        with:
+          fail_on_unmatched_files: true
+          overwrite_files: false
+          files: |
+            Folio-*.zip
+            SHA256SUMS
+          body: |
+            Use the source archive for the self-hosted workspace with PostgreSQL and staff accounts.
+            Extract the Folio-browser archive to a dedicated static HTTPS origin for single-tab processing.
+
+            [Install Folio](https://github.com/SuhelMulla22/folio#start-locally) · [Live browser edition](https://folio-gst.hummingox16.chatgpt.site) · [Changes](https://github.com/SuhelMulla22/folio/blob/main/CHANGELOG.md)

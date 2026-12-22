@@ -1,5 +1,11 @@
 # Changes
 
+## 1.2.0 · 22 December 2026
+
+- Added the browser edition with tab-local PDF extraction and English OCR, synthetic examples, review and exports.
+- Shared the parser, GST rules, review UI and ledger generation between the browser and self-hosted editions.
+- Added Chrome checks for local processing, export contents and session reset. The release workflow packages both editions with checksums.
+
 ## 1.1.0 · 22 December 2026
 
 - Fresh installations start with one administrator and an empty database. Sample data is opt-in with `--demo`.

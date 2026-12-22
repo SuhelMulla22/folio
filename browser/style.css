@@ -1,0 +1,47 @@
+@font-face {
+  font-family: "Inter Variable";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("./inter.woff2") format("woff2");
+}
+.boot {
+  display: grid;
+  min-height: 100vh;
+  place-items: center;
+  font-size: 18px;
+}
+.browserNote {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 18px;
+  margin: 0 0 18px;
+  background: #f0edff;
+  border: 1px solid #d8d2ff;
+  border-radius: 12px;
+  color: #423879;
+}
+.browserNote div {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 5px 16px;
+}
+.browserNote a {
+  color: #5031c8;
+  font-weight: 650;
+  white-space: nowrap;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+@media (max-width: 620px) {
+  .browserNote {
+    align-items: start;
+    flex-direction: column;
+    font-size: 14px;
+    gap: 8px;
+    padding: 12px 14px;
+  }
+}

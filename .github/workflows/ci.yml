@@ -69,7 +69,7 @@ jobs:
           cp "dist/Folio-$version/Folio-$version.zip" dist/downloads/
           (cd dist/browser && zip -qr "../downloads/Folio-browser-$version.zip" .)
           (cd dist/downloads && sha256sum *.zip > SHA256SUMS && sha256sum -c SHA256SUMS)
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
         with:
           name: verified-downloads
